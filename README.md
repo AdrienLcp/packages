@@ -36,6 +36,9 @@ A merge to `main` with pending changesets opens a "Version packages" pull
 request; merging that one publishes to npm from GitHub Actions, with
 provenance.
 
+Shipping and publishing, the docs site's hosting, secrets, dependency updates
+and what to do when a step breaks: [docs/operations](docs/operations/README.md).
+
 ## License
 
 MIT
