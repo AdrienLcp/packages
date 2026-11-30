@@ -48,7 +48,7 @@ sources changed), each ticking green, then:
 
 ```text
 ship: docs deployed to https://packages.adrienlcp.com
-ship: Version PR open: https://github.com/AdrienLcp/packages/pull/<n> — merging it publishes to npm, see docs/operations/publishing.md
+ship: Version PR open: https://github.com/AdrienLcp/packages/pull/<n> — pnpm version-pr shows it, --merge publishes it to npm
 ```
 
 The first line only when Deploy docs ran; `no Version PR open` instead of the
@@ -67,39 +67,31 @@ second when no changeset is pending.
 
 Prerequisite: `gh` logged in.
 
-Read what will be released: the bumped versions and the changelog entries.
+See what is pending — the bumped versions, nothing changed:
 
 ```powershell
-gh pr diff changeset-release/main
+pnpm version-pr
 ```
 
-Then merge it:
+Read the changelog entries it points to (`gh pr diff changeset-release/main`),
+then publish:
 
 ```powershell
-gh pr merge changeset-release/main --squash
+pnpm version-pr --merge
 ```
 
-The merge is a push to `main`: Release runs again, finds no pending
-changeset, and publishes every package whose version is not on npm yet, then
-tags each one `@adrienlcp/<name>@<version>` and opens a GitHub release for
-it. Deploy docs rebuilds the site with the new changelogs. Follow both:
+(`--dry-run` beside `--merge` prints the commands and runs none.) It squashes
+the Version PR into `main`. The merge is a push to `main`: Release runs again,
+finds no pending changeset, and publishes every package whose version is not on
+npm yet, then tags each one `@adrienlcp/<name>@<version>` and opens a GitHub
+release for it. Deploy docs rebuilds the site with the new changelogs. The
+script watches the Release run, checks `npm view <name> version` for each bump,
+and pulls the merge into the checkout when it is on a clean `main`.
 
-```powershell
-gh run list --limit 3
-```
-
-```powershell
-gh run watch <id> --exit-status
-```
-
-Expected: the Release run green, its _changesets/action_ step listing
-`New tag: @adrienlcp/<name>@<version>` for each package. Check npm:
-
-```powershell
-npm view @adrienlcp/<name> version
-```
-
-prints the new version. Then bring the merge home: `git pull --rebase`.
+Expected: one `version-pr: @adrienlcp/<name>@<version> on npm` per bump. A
+`NOT on npm` line, or `the Release run failed`, leads to _Common errors_ below.
+`bring the merge home yourself` means the checkout was not a clean `main`:
+`git pull --rebase` there once it is.
 
 The Version PR runs no CI: its content is checked by the CI run of the merge
 on `main`.
@@ -148,4 +140,4 @@ Version PR.
 | Warning `… needs its first publish by hand`                                  | See _First version of a new package_.                                                                                                                                                                                                           |
 | `pnpm publish`: `ENEEDAUTH` or `401`                                         | `npm login`, then publish again.                                                                                                                                                                                                                |
 | `pnpm publish`: `ERR_PNPM_GIT_UNCLEAN` or `ERR_PNPM_GIT_NOT_CORRECT_BRANCH`  | Commit everything and publish from `main`.                                                                                                                                                                                                      |
-| `gh pr merge`: `no pull requests found for branch "changeset-release/main"`  | No changeset is pending: there is nothing to release.                                                                                                                                                                                           |
+| `no Version PR open: nothing waits to be published`                          | No changeset is pending: there is nothing to release.                                                                                                                                                                                           |

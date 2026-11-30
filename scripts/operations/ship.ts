@@ -127,6 +127,6 @@ const versionPr = read(
 printStep(
   SCOPE,
   versionPr
-    ? `Version PR open: ${versionPr} — merging it publishes to npm, see docs/operations/publishing.md`
+    ? `Version PR open: ${versionPr} — pnpm version-pr shows it, --merge publishes it to npm`
     : 'no Version PR open: nothing waits to be published'
 )

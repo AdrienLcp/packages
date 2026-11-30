@@ -6,7 +6,7 @@ the errors met most often.
 
 | Action                                      | Command                                 | Page                                                          |
 | ------------------------------------------- | --------------------------------------- | ------------------------------------------------------------- |
-| Ship a change, publish a new version to npm | `pnpm ship`, then merge the Version PR  | [publishing.md](publishing.md)                                |
+| Ship a change, publish a new version to npm | `pnpm ship`, then `pnpm version-pr`     | [publishing.md](publishing.md)                                |
 | Publish the first version of a new package  | `pnpm publish --access public`, by hand | [publishing.md](publishing.md#first-version-of-a-new-package) |
 | Update the dependencies                     | `pnpm deps:upgrade`                     | [updating-dependencies.md](updating-dependencies.md)          |
 | Create or recreate the docs site's hosting  | `pnpm hosting:create`                   | [hosting.md](hosting.md)                                      |
