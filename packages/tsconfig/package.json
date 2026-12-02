@@ -8,6 +8,7 @@
     "./web-app.json": "./web-app.json"
   },
   "files": [
+    "CHANGELOG.md",
     "base.json",
     "web-app.json"
   ],

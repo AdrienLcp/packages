@@ -23,6 +23,7 @@
     "./vite": "./dist/theme-preference-vite-plugin.js"
   },
   "files": [
+    "CHANGELOG.md",
     "_scheme.sass",
     "color-scheme.css",
     "dist"

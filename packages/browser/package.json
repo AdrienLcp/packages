@@ -18,6 +18,7 @@
     "./react": "./dist/react.js"
   },
   "files": [
+    "CHANGELOG.md",
     "dist"
   ],
   "homepage": "https://adrienlcp.com/en/projects/packages#package-browser",

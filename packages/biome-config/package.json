@@ -8,6 +8,7 @@
     "./react": "./react.json"
   },
   "files": [
+    "CHANGELOG.md",
     "base.json",
     "plugins",
     "react.json"

@@ -14,6 +14,7 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "CHANGELOG.md",
     "dist"
   ],
   "homepage": "https://adrienlcp.com/en/projects/packages#package-react",
