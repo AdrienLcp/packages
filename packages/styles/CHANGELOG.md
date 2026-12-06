@@ -1,5 +1,11 @@
 # @adrienlcp/styles
 
+## 0.21.0
+
+### Minor Changes
+
+- 56d76dd: Add `line`, `control`, `shrinks`, `fades-in` and `view-transitions` to `skeleton`; `bone` takes its corners from `--bone-radius` before `--radius-s`.
+
 ## 0.20.0
 
 ### Minor Changes
