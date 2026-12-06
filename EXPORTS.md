@@ -154,13 +154,17 @@ What every react-aria app of mine repeats: a className merge that follows the re
 
 ## @adrienlcp/react-router
 
-react-aria links that navigate through react-router: a RouterProvider wired to useNavigate, external URLs left alone, NavigateOptions typed on every link
+react-aria links that navigate through react-router: a RouterProvider wired to useNavigate, external URLs left alone, NavigateOptions typed on every link, the pending link marked, and a slow page standing as its skeleton
 
 ### `@adrienlcp/react-router`
 
 - `AriaRouterProviderProps` (type)
 - `AriaRouterProvider` (component) — react-aria's `RouterProvider` wired to react-router: an `href` on any react-aria `Link`, `MenuItem` or `ListBoxItem` below it becomes a client-side navigation instead of a page load, its `routerOptions` are forwarded to `navigate`, and an external URL is left as it is. [More](https://github.com/AdrienLcp/packages/blob/main/packages/react-router/README.md#links-that-navigate-on-the-client)
 - `ignoreSupersededNavigation` (function) — A navigation superseded by the next one rejects with `AbortError`, more often with view transitions on: expected control flow, not a failure. [More](https://github.com/AdrienLcp/packages/blob/main/packages/react-router/README.md#ignoresupersedednavigation)
+- `NavigationStageProps` (type)
+- `NavigationStage` (component) — The page, cross-faded into the next one — through the next one's skeleton once its chunk or its data outlasts a beat. [More](https://github.com/AdrienLcp/packages/blob/main/packages/react-router/README.md#a-slow-page-stands-as-its-skeleton)
+- `SlowNavigationOptions` (type)
+- `useSlowNavigation` (hook) — Where a navigation is going once it has been on its way for a beat, `null` before then and while nothing is: a wait settled sooner leaves the page being left on screen. [More](https://github.com/AdrienLcp/packages/blob/main/packages/react-router/README.md#a-slow-page-stands-as-its-skeleton)
 
 ## @adrienlcp/result
 
@@ -275,6 +279,11 @@ A reset, a reduced-motion switch, default tokens, Sass mixins for self-hosted fo
 
 - `bone` (sass) — A block standing in for a piece of the screen that has not arrived yet: a tinted box of the piece's size, with a slow sheen sweeping across it while the wait lasts. [More](https://github.com/AdrienLcp/packages/blob/main/packages/styles/README.md#skeleton)
 - `after-a-beat` (sass) — A skeleton that a wait settled inside a beat never shows: it fades in once `--transition-base` (250ms by default) is over, so a fast answer leaves the screen as it was instead of flashing a skeleton for a frame. [More](https://github.com/AdrienLcp/packages/blob/main/packages/styles/README.md#skeleton)
+- `line` (sass) — One line of text still to come, set in the type of whatever holds it: a bone as tall as the letters, centred in a line box as tall as the text's. [More](https://github.com/AdrienLcp/packages/blob/main/packages/styles/README.md#skeleton)
+- `control` (sass) — A press still to come, drawn as a block of the control's height: `--control-height`, a pill unless `$radius` says otherwise. [More](https://github.com/AdrienLcp/packages/blob/main/packages/styles/README.md#tokens)
+- `shrinks` (sass) — On a skeleton's root: its lines ask for their width without forcing it, so the boxes around them shrink to the screen as text would. [More](https://github.com/AdrienLcp/packages/blob/main/packages/styles/README.md#skeleton)
+- `fades-in` (sass) — Fades in as it is drawn, so a picture that arrives late lands softly on whatever stood in its place. [More](https://github.com/AdrienLcp/packages/blob/main/packages/styles/README.md#skeleton)
+- `view-transitions` (sass) — The two view transitions `NavigationStage` from `@adrienlcp/react-router` names, at a stylesheet's root: the arriving picture (`fade-reveal`) fades in over the leaving one (`fade-leave`), which fades only once covered, so the place never dims halfway as the default cross-fade does. [More](https://github.com/AdrienLcp/packages/blob/main/packages/styles/README.md#skeleton)
 
 ### `@adrienlcp/styles/tokens`
 

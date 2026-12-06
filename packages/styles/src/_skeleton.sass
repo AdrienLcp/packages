@@ -13,12 +13,14 @@
 ///
 /// The element only owes it a size. The tint is `--bone` and the sheen
 /// `--bone-sheen`, which the app's palette declares in each scheme; until it
-/// does, both are `currentColor` mixed toward transparent. One sweep takes
+/// does, both are `currentColor` mixed toward transparent. The corners are
+/// `--bone-radius`, then `--radius-s`: an app with square corners declares
+/// `--bone-radius: 0` once rather than passing `0` to every bone. One sweep takes
 /// three `--transition-slow`. The `skeleton-sheen` keyframes come out once per
 /// stylesheet, at its root. Under `prefers-reduced-motion: reduce`,
 /// `reduced-motion.css` ends the sweep at once and the block keeps a still
 /// tint, the sheen parked outside it.
-@mixin bone($radius: var(--radius-s, 0.375rem))
+@mixin bone($radius: var(--bone-radius, var(--radius-s, 0.375rem)))
   animation: skeleton-sheen calc(var(--transition-slow, 400ms) * 3) linear infinite
   background-color: var(--bone, color-mix(in oklab, currentColor 9%, transparent))
   background-image: linear-gradient(100deg, transparent 40%, var(--bone-sheen, color-mix(in oklab, currentColor 8%, transparent)) 50%, transparent 60%)
@@ -56,6 +58,63 @@
       @keyframes skeleton-arrive
         from
           opacity: 0
+
+/// One line of text still to come, set in the type of whatever holds it: a
+/// bone as tall as the letters, centred in a line box as tall as the text's.
+///
+/// ```sass
+/// .lead-bone
+///   @include skeleton.line(60%)
+/// ```
+@mixin line($width: 100%)
+  @include bone
+  display: block
+  height: 0.75em
+  margin-block: calc((1lh - 0.75em) / 2)
+  max-width: 100%
+  width: $width
+
+/// A press still to come, drawn as a block of the control's height:
+/// `--control-height`, a pill unless `$radius` says otherwise.
+@mixin control($width, $radius: var(--radius-full, 999px))
+  @include bone($radius)
+  display: block
+  height: var(--control-height, 2.5rem)
+  width: $width
+
+/// On a skeleton's root: its lines ask for their width without forcing it, so
+/// the boxes around them shrink to the screen as text would.
+@mixin shrinks
+  @at-root :where(#{&}) *
+    min-width: 0
+
+/// Fades in as it is drawn, so a picture that arrives late lands softly on
+/// whatever stood in its place.
+@mixin fades-in
+  transition: opacity var(--transition-base, 250ms) var(--ease-out, ease-out)
+
+  @starting-style
+    opacity: 0
+
+/// The two view transitions `NavigationStage` from `@adrienlcp/react-router`
+/// names, at a stylesheet's root: the arriving picture (`fade-reveal`) fades in
+/// over the leaving one (`fade-leave`), which fades only once covered, so the
+/// place never dims halfway as the default cross-fade does. Give the same
+/// names to a skeleton and the content replacing it in place.
+@mixin view-transitions
+  #{'::view-transition-old(.fade-leave)'}
+    animation: fade-leave calc(var(--transition-base, 250ms) * 0.75) linear calc(var(--transition-base, 250ms) * 0.75) both
+
+  #{'::view-transition-new(.fade-reveal)'}
+    animation: fade-reveal calc(var(--transition-base, 250ms) * 0.75) var(--ease-out, ease-out) both
+
+  @keyframes fade-leave
+    to
+      opacity: 0
+
+  @keyframes fade-reveal
+    from
+      opacity: 0
 
 $_sheen-written: false
 $_arrive-written: false

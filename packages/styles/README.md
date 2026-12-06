@@ -312,7 +312,7 @@ its real size, sweeping a slow sheen while the wait lasts.
     size: 3rem
 ```
 
-- `bone($radius: var(--radius-s, 0.375rem))` tints the block with `--bone`
+- `bone($radius: var(--bone-radius, var(--radius-s, 0.375rem)))` tints the block with `--bone`
   and sweeps `--bone-sheen` across it once every three `--transition-slow`.
   Declare both in each scheme of the palette; until then they are
   `currentColor` mixed toward transparent. The element only owes it a size.
@@ -323,8 +323,21 @@ its real size, sweeping a slow sheen while the wait lasts.
   skeleton for a frame. Put it on the skeleton's root, not on a bone: both
   write `animation`.
 
-Their `skeleton-sheen` and `skeleton-arrive` keyframes come out once per
-stylesheet, at the root. The cross-fade from the skeleton to the loaded screen
+- `line($width: 100%)` is one line of text in the type around it: a bone as
+  tall as the letters, centred in the line box. `control($width, $radius:
+  var(--radius-full, 999px))` is a press, a block of `--control-height`.
+- `shrinks`, on a skeleton's root, lets every box inside shrink below its
+  content (`min-width: 0`, at no specificity), as the text it stands for would.
+- `fades-in` fades an element in as it is drawn, for a picture landing late
+  on whatever stood in its place.
+- `view-transitions`, at a stylesheet's root, names the two pictures of a
+  cross-fade: `fade-reveal` fades in over `fade-leave`, which fades only once
+  covered, so the place never dims halfway. `NavigationStage` from
+  `@adrienlcp/react-router` uses both names; give them to a skeleton and the
+  content replacing it in place too.
+
+Declare `--bone-radius: 0` once for square bones. Their `skeleton-sheen` and
+`skeleton-arrive` keyframes come out once per stylesheet, at the root. The cross-fade from the skeleton to the loaded screen
 is React's: a `<ViewTransition>` around the `<Suspense>` boundary whose
 fallback is the skeleton.
 

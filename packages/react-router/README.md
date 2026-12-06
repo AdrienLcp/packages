@@ -56,6 +56,67 @@ navigation instead of a page load.
 - **Give links absolute paths.** A relative `href` is displayed resolved
   against the link's route, but `navigate` runs from the root route.
 
+## A link shows its press went through
+
+Every link on screen leading where the router is going — header, row or
+button, react-aria or plain `<a>` — carries `data-pending` until the
+navigation lands or is dropped. Style the wait from it:
+`a[data-pending] { cursor: progress }`. A link without a query matches any
+query on its path. This needs a data router (`createBrowserRouter`), since it
+reads `useNavigation`.
+
+## A slow page stands as its skeleton
+
+```tsx
+import { AriaRouterProvider, NavigationStage } from '@adrienlcp/react-router'
+import { ViewTransition } from 'react'
+import { matchPath, Outlet } from 'react-router'
+
+const pageOf = (pathname: string) =>
+  Object.values(paths).find((path) => matchPath(path, pathname)) ?? null
+
+export const RootRoute: React.FC = () => (
+  // The outer one cross-fades the first screen in over the cold load's skeleton.
+  <ViewTransition default="none" enter="fade-reveal">
+    <AriaRouterProvider>
+      <AppShell>
+        <NavigationStage
+          pageOf={pageOf}
+          skeletonOf={({ pathname }) => <PageSkeleton hasWaited pathname={pathname} />}
+        >
+          <Outlet />
+        </NavigationStage>
+      </AppShell>
+    </AriaRouterProvider>
+  </ViewTransition>
+)
+```
+
+`NavigationStage` keeps the page being left through a wait settled inside a
+beat, then swaps it, in a transition, for the next page's skeleton, and the
+next page for the skeleton once it lands — each change one keyed
+`<ViewTransition>`, its pictures named `fade-leave` and `fade-reveal`.
+`@include skeleton.view-transitions` from `@adrienlcp/styles/skeleton` at a
+stylesheet's root fades the arriving picture in over the leaving one, which
+fades only once covered: the default cross-fade dims the place halfway.
+
+- **The beat** is the app's `--transition-base`, the delay
+  `skeleton.after-a-beat` waits too, and never under 250ms.
+- **`pageOf`** names the page an address opens, so moving between two
+  addresses of one page swaps nothing; a page with no skeleton returns `null`
+  from `skeletonOf` and stays up until the next one lands.
+- **A skeleton drawn here already waited its beat**: it stands at once, its
+  arrival the view transition's, never `skeleton.after-a-beat`'s again.
+- **`withReload`** stands a reload of the page's data as the page's own
+  skeleton, and `useSlowNavigation({ withReload })` alone gives the slow
+  navigation's `Location` to a page that draws its wait some other way.
+- **A view transition runs an exit only from above every element it
+  removes**: the cold load's skeleton needs its own exit, and the first screen
+  an outer `<ViewTransition>` above the shell, as above.
+- **`useEffect` waits for the transition**: React holds a screen's effects
+  until its view transition ends, so a motion that must start with the screen
+  belongs in `useLayoutEffect`.
+
 ## An external URL left alone
 
 react-router's `useHref` resolves every href against the current route, an

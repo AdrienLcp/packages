@@ -105,4 +105,48 @@ describe('skeleton', () => {
     expect(css.match(/@keyframes skeleton-sheen/g)).toHaveLength(1)
     expect(css.match(/@keyframes skeleton-arrive/g)).toHaveLength(1)
   })
+
+  it('[skeleton] takes its corners from --bone-radius before --radius-s', () => {
+    expect(css).toContain(
+      'border-radius:var(--bone-radius, var(--radius-s, 0.375rem))'
+    )
+  })
+
+  const pieces = compile(`
+@use 'skeleton'
+.lead
+  @include skeleton.line(60%)
+.press
+  @include skeleton.control(8rem)
+.page-skeleton
+  @include skeleton.shrinks
+.photo
+  @include skeleton.fades-in
+@include skeleton.view-transitions
+`)
+
+  it('[skeleton] draws a text line centred in its line box, and a pill press', () => {
+    expect(pieces).toContain('margin-block:calc((1lh - .75em)/2)')
+    expect(pieces).toContain('width:60%')
+    expect(pieces).toContain('border-radius:var(--radius-full, 999px)')
+    expect(pieces).toContain('height:var(--control-height, 2.5rem)')
+  })
+
+  it('[skeleton] lets every box in a skeleton shrink, at no specificity', () => {
+    expect(pieces).toContain(':where(.page-skeleton) *{min-width:0}')
+  })
+
+  it('[skeleton] fades a late picture in from its starting style', () => {
+    expect(pieces).toMatch(
+      /@starting-style\{\.photo\{opacity:0\}\}|\.photo\{@starting-style\{opacity:0\}\}/
+    )
+  })
+
+  it('[skeleton] reveals the arriving picture over the leaving one, which fades once covered', () => {
+    expect(pieces).toContain('::view-transition-new(.fade-reveal)')
+    expect(pieces).toContain(
+      'animation:fade-leave calc(var(--transition-base, 250ms)*.75) linear calc(var(--transition-base, 250ms)*.75) both'
+    )
+    expect(pieces).toContain('@keyframes fade-leave{to{opacity:0}}')
+  })
 })
