@@ -61,8 +61,9 @@ navigation instead of a page load.
 Every link on screen leading where the router is going — header, row or
 button, react-aria or plain `<a>` — carries `data-pending` until the
 navigation lands or is dropped. Style the wait from it:
-`a[data-pending] { cursor: progress }`. A link without a query matches any
-query on its path. This needs a data router (`createBrowserRouter`), since it
+`a[data-pending] { cursor: progress }`. The match is exact, path and query:
+a period switch marks the period pressed and not the bare page's link, and a
+fragment-only link (`#main`) is never marked. This needs a data router (`createBrowserRouter`), since it
 reads `useNavigation`.
 
 ## A slow page stands as its skeleton
