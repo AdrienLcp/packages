@@ -1,5 +1,11 @@
 # @adrienlcp/react-router
 
+## 0.3.1
+
+### Patch Changes
+
+- 6eeb7e3: Mark `data-pending` only on links whose path and query both match where the router is going, never on a fragment-only link: a query switch no longer marks the bare page's link and every sibling.
+
 ## 0.3.0
 
 ### Minor Changes
