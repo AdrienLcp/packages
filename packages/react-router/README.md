@@ -100,6 +100,12 @@ next page for the skeleton once it lands — each change one keyed
 stylesheet's root fades the arriving picture in over the leaving one, which
 fades only once covered: the default cross-fade dims the place halfway.
 
+- **The fade is only the default.** `enter`, `exit`, `update` and `share`
+  take what `<ViewTransition>` takes, a class per transition type included —
+  `enter={{ forward: 'slide-from-end', back: 'slide-from-start', default:
+  'fade-reveal' }}` answers the `addTransitionType` a navigation sets. A
+  page's own named `<ViewTransition>`s, a thumbnail shared with the header
+  of the page it opens included, are not touched.
 - **The beat** is the app's `--transition-base`, the delay
   `skeleton.after-a-beat` waits too, and never under 250ms.
 - **`pageOf`** names the page an address opens, so moving between two

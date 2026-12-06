@@ -3,13 +3,17 @@ import {
   createElement,
   type ReactNode,
   useLayoutEffect,
-  ViewTransition
+  ViewTransition,
+  type ViewTransitionProps
 } from 'react'
 import { type Location, useLocation } from 'react-router'
 
 import { useSlowNavigation } from './slow-navigation.ts'
 
-export type NavigationStageProps = {
+export type NavigationStageProps = Pick<
+  ViewTransitionProps,
+  'enter' | 'exit' | 'share' | 'update'
+> & {
   /** The page on screen: the root route's `<Outlet />`. */
   children: ReactNode
   /**
@@ -33,14 +37,22 @@ export type NavigationStageProps = {
  * The page, cross-faded into the next one — through the next one's skeleton
  * once its chunk or its data outlasts a beat. Keyed on the page, the leaving
  * and the arriving pictures are two subtrees of one `<ViewTransition>`, named
- * `fade-leave` and `fade-reveal`: `skeleton.view-transitions` from
- * `@adrienlcp/styles/skeleton` fades the arriving one in over the leaving one.
+ * `fade-leave` and `fade-reveal` unless `enter` and `exit` say otherwise
+ * (`skeleton.view-transitions` from `@adrienlcp/styles/skeleton` fades the
+ * arriving one in over the leaving one). Each class prop takes what
+ * `<ViewTransition>` takes, a class per transition type included
+ * (`{ forward: 'slide-in', default: 'fade-reveal' }`); a page's own named
+ * `<ViewTransition>`s, shared elements included, are left to themselves.
  * A skeleton is the top of the page to come, so it is shown scrolled to the top.
  */
 export const NavigationStage: React.FC<NavigationStageProps> = ({
   children,
+  enter = 'fade-reveal',
+  exit = 'fade-leave',
   pageOf,
+  share,
   skeletonOf,
+  update,
   withReload
 }) => {
   const location = useLocation()
@@ -63,9 +75,11 @@ export const NavigationStage: React.FC<NavigationStageProps> = ({
     ViewTransition,
     {
       default: 'none',
-      enter: 'fade-reveal',
-      exit: 'fade-leave',
-      key: isWaiting ? `${coming} waiting` : here
+      enter,
+      exit,
+      key: isWaiting ? `${coming} waiting` : here,
+      share,
+      update
     },
     isWaiting ? skeleton : children
   )
