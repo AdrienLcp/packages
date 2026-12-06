@@ -1,5 +1,11 @@
 # @adrienlcp/react
 
+## 0.6.0
+
+### Minor Changes
+
+- 6d52944: Add `WaitingStatus`, the words a skeleton says to a screen reader: a visually hidden live region filled once a wait outlasts 250ms
+
 ## 0.5.0
 
 ### Minor Changes

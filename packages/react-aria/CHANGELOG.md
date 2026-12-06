@@ -1,5 +1,12 @@
 # @adrienlcp/react-aria
 
+## 0.8.2
+
+### Patch Changes
+
+- Updated dependencies [6d52944]
+  - @adrienlcp/react@0.6.0
+
 ## 0.8.1
 
 ### Patch Changes
