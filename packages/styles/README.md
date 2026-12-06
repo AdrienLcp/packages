@@ -324,7 +324,9 @@ its real size, sweeping a slow sheen while the wait lasts.
   write `animation`.
 
 - `line($width: 100%)` is one line of text in the type around it: a bone as
-  tall as the letters, centred in the line box. `control($width, $radius:
+  tall as the letters, centred in the line box by its margins — so set
+  stacked lines in a flex or grid column: in plain block flow the margins
+  between two lines collapse and the block comes out shorter than the text. `control($width, $radius:
   var(--radius-full, 999px))` is a press, a block of `--control-height`.
 - `shrinks`, on a skeleton's root, lets every box inside shrink below its
   content (`min-width: 0`, at no specificity), as the text it stands for would.
