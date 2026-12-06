@@ -189,7 +189,7 @@ localStorage that never throws: every read, write and removal returns a Result, 
 
 ## @adrienlcp/styles
 
-A reset, a reduced-motion switch, default tokens, Sass mixins for self-hosted fonts, container queries, a breakpoint, visually hidden text, a skip link that clears the notch, a fluid size in rem, a spin animation, a PostCSS plugin that lists Arial's metric twins in fontaine's fallback faces, and checks for WCAG contrast between colour tokens, for sizes the user's font size cannot reach, for font tokens that skip their fallback face, for fallback bands that miss a weight and for SVG text that names a family
+A reset, a reduced-motion switch, default tokens, Sass mixins for self-hosted fonts, container queries, a breakpoint, visually hidden text, a skip link that clears the notch, a fluid size in rem, a spin animation, a skeleton block with a sheen and a delayed arrival, a PostCSS plugin that lists Arial's metric twins in fontaine's fallback faces, and checks for WCAG contrast between colour tokens, for sizes the user's font size cannot reach, for font tokens that skip their fallback face, for fallback bands that miss a weight and for SVG text that names a family
 
 ### `@adrienlcp/styles/accessibility`
 
@@ -268,6 +268,11 @@ A reset, a reduced-motion switch, default tokens, Sass mixins for self-hosted fo
 ### `@adrienlcp/styles/sizes`
 
 - `fluid()` (sass) — A size that grows with the viewport from `$min` at `$from` to `$max` at `$to`, and holds still outside: [More](https://github.com/AdrienLcp/packages/blob/main/packages/styles/README.md#sizes)
+
+### `@adrienlcp/styles/skeleton`
+
+- `bone` (sass) — A block standing in for a piece of the screen that has not arrived yet: a tinted box of the piece's size, with a slow sheen sweeping across it while the wait lasts. [More](https://github.com/AdrienLcp/packages/blob/main/packages/styles/README.md#skeleton)
+- `after-a-beat` (sass) — A skeleton that a wait settled inside a beat never shows: it fades in once `--transition-base` (250ms by default) is over, so a fast answer leaves the screen as it was instead of flashing a skeleton for a frame. [More](https://github.com/AdrienLcp/packages/blob/main/packages/styles/README.md#skeleton)
 
 ### `@adrienlcp/styles/tokens`
 

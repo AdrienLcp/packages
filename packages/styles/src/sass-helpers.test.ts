@@ -72,3 +72,37 @@ describe('spin', () => {
     expect(css).toMatch(/\}@keyframes motion-spin/)
   })
 })
+
+describe('skeleton', () => {
+  const css = compile(`
+@use 'skeleton'
+@layer components
+  .page-skeleton
+    @include skeleton.after-a-beat
+  .title
+    @include skeleton.bone
+  .avatar
+    @include skeleton.bone(50%)
+`)
+
+  it('[skeleton] sweeps a sheen across a tinted block the palette can recolour', () => {
+    expect(css).toContain(
+      'animation:skeleton-sheen calc(var(--transition-slow, 400ms)*3) linear infinite'
+    )
+    expect(css).toContain(
+      'background-color:var(--bone, color-mix(in oklab, currentColor 9%, transparent))'
+    )
+    expect(css).toContain('border-radius:50%')
+    expect(css).toContain(
+      '@keyframes skeleton-sheen{from{background-position:100% 0}to{background-position:0% 0}}'
+    )
+  })
+
+  it('[skeleton] holds the skeleton back for a beat, and writes each keyframes once', () => {
+    expect(css).toContain(
+      '.page-skeleton{animation:skeleton-arrive var(--transition-base, 250ms) var(--ease-out, ease-out) var(--transition-base, 250ms) backwards}'
+    )
+    expect(css.match(/@keyframes skeleton-sheen/g)).toHaveLength(1)
+    expect(css.match(/@keyframes skeleton-arrive/g)).toHaveLength(1)
+  })
+})

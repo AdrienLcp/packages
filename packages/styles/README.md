@@ -291,6 +291,43 @@ with the screen without leaving rem:
   `prefers-reduced-motion: reduce`, `reduced-motion.css` ends the turn at
   once and the element rests as its rules draw it.
 
+### `skeleton`
+
+A wait draws the screen to come: each region of the next screen as a block of
+its real size, sweeping a slow sheen while the wait lasts.
+
+```sass
+@use '@adrienlcp/styles/skeleton'
+
+.page-skeleton
+  @include skeleton.after-a-beat
+
+  .title
+    @include skeleton.bone
+    height: 1.5rem
+    width: 60%
+
+  .avatar
+    @include skeleton.bone(50%)
+    size: 3rem
+```
+
+- `bone($radius: var(--radius-s, 0.375rem))` tints the block with `--bone`
+  and sweeps `--bone-sheen` across it once every three `--transition-slow`.
+  Declare both in each scheme of the palette; until then they are
+  `currentColor` mixed toward transparent. The element only owes it a size.
+  Under `prefers-reduced-motion: reduce`, `reduced-motion.css` ends the sweep
+  and the block keeps a still tint.
+- `after-a-beat` fades the skeleton in once `--transition-base` is over, so a
+  wait settled inside 250ms leaves the screen as it was instead of flashing a
+  skeleton for a frame. Put it on the skeleton's root, not on a bone: both
+  write `animation`.
+
+Their `skeleton-sheen` and `skeleton-arrive` keyframes come out once per
+stylesheet, at the root. The cross-fade from the skeleton to the loaded screen
+is React's: a `<ViewTransition>` around the `<Suspense>` boundary whose
+fallback is the skeleton.
+
 ## TypeScript
 
 ### `contrast`

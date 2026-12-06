@@ -1,0 +1,61 @@
+/// A block standing in for a piece of the screen that has not arrived yet: a
+/// tinted box of the piece's size, with a slow sheen sweeping across it while
+/// the wait lasts.
+///
+/// ```sass
+/// @use '@adrienlcp/styles/skeleton'
+///
+/// .card-skeleton .title
+///   @include skeleton.bone
+///   height: 1.5rem
+///   width: 60%
+/// ```
+///
+/// The element only owes it a size. The tint is `--bone` and the sheen
+/// `--bone-sheen`, which the app's palette declares in each scheme; until it
+/// does, both are `currentColor` mixed toward transparent. One sweep takes
+/// three `--transition-slow`. The `skeleton-sheen` keyframes come out once per
+/// stylesheet, at its root. Under `prefers-reduced-motion: reduce`,
+/// `reduced-motion.css` ends the sweep at once and the block keeps a still
+/// tint, the sheen parked outside it.
+@mixin bone($radius: var(--radius-s, 0.375rem))
+  animation: skeleton-sheen calc(var(--transition-slow, 400ms) * 3) linear infinite
+  background-color: var(--bone, color-mix(in oklab, currentColor 9%, transparent))
+  background-image: linear-gradient(100deg, transparent 40%, var(--bone-sheen, color-mix(in oklab, currentColor 8%, transparent)) 50%, transparent 60%)
+  background-repeat: no-repeat
+  background-size: 300% 100%
+  border-radius: $radius
+
+  @if not $_sheen-written
+    $_sheen-written: true !global
+    @at-root (without: all)
+      @keyframes skeleton-sheen
+        from
+          background-position: 100% 0
+
+        to
+          background-position: 0% 0
+
+/// A skeleton that a wait settled inside a beat never shows: it fades in once
+/// `--transition-base` (250ms by default) is over, so a fast answer leaves the
+/// screen as it was instead of flashing a skeleton for a frame.
+///
+/// ```sass
+/// .page-skeleton
+///   @include skeleton.after-a-beat
+/// ```
+///
+/// Under `prefers-reduced-motion: reduce` the delay is gone with the
+/// duration, and the skeleton stands at once.
+@mixin after-a-beat
+  animation: skeleton-arrive var(--transition-base, 250ms) var(--ease-out, ease-out) var(--transition-base, 250ms) backwards
+
+  @if not $_arrive-written
+    $_arrive-written: true !global
+    @at-root (without: all)
+      @keyframes skeleton-arrive
+        from
+          opacity: 0
+
+$_sheen-written: false
+$_arrive-written: false
