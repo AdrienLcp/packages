@@ -39,5 +39,20 @@ a react-aria `className` may be a function of the render state, which this
 cannot resolve, so it is a type error here and goes through `composeClassName`
 instead.
 
+## Saying a wait out loud: `WaitingStatus`
+
+```tsx
+import { WaitingStatus } from '@adrienlcp/react'
+
+<div aria-hidden='true' className='page-skeleton'>…</div>
+<WaitingStatus label={translate('loading')} />
+```
+
+A skeleton is the wait's picture and stays out of the accessibility tree;
+this is its words. A visually hidden `role="status"` is mounted empty and
+filled with `label` once the wait outlasts `WAITING_STATUS_DELAY_MS` (250ms):
+a live region that arrives already holding its text is a change no screen
+reader watched happen, and a wait over within a beat needs no announcement.
+
 The react-aria helpers live in
 [`@adrienlcp/react-aria`](https://github.com/AdrienLcp/packages/tree/main/packages/react-aria).

@@ -100,13 +100,15 @@ Build-time helpers that turn a Vite app's shell into one prerendered document pe
 
 ## @adrienlcp/react
 
-Generic React helpers: a context that names its missing provider and a class name join
+Generic React helpers: a context that names its missing provider, a class name join and the words a skeleton says to a screen reader
 
 ### `@adrienlcp/react`
 
 - `PlainClassName` (type) — A class name, or a falsy value standing for none.
 - `classNames` (function) — Joins class names with a space, dropping the falsy ones: `classNames('icon', className, isWide && 'wide')`. [More](https://github.com/AdrienLcp/packages/blob/main/packages/react/README.md#joining-class-names-classnames)
 - `createSafeContext` (function) — `[Context, useSafeContext, useOptionalContext]` for one value. [More](https://github.com/AdrienLcp/packages/blob/main/packages/react/README.md#a-context-that-names-its-missing-provider)
+- `WAITING_STATUS_DELAY_MS` (constant) — A good connection settles most waits inside this, and a wait announced and over within it is noise nobody needed to hear. [More](https://github.com/AdrienLcp/packages/blob/main/packages/react/README.md#saying-a-wait-out-loud-waitingstatus)
+- `WaitingStatus` (component) — What a skeleton says to somebody who cannot see it: the skeleton is the wait's picture and stays `aria-hidden`, so the words go here. [More](https://github.com/AdrienLcp/packages/blob/main/packages/react/README.md#saying-a-wait-out-loud-waitingstatus)
 
 ## @adrienlcp/react-aria
 
