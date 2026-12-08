@@ -333,8 +333,10 @@ its real size, sweeping a slow sheen while the wait lasts.
 - `fades-in` fades an element in as it is drawn, for a picture landing late
   on whatever stood in its place.
 - `view-transitions`, at a stylesheet's root, names the two pictures of a
-  cross-fade: `fade-reveal` fades in over `fade-leave`, which fades only once
-  covered, so the place never dims halfway. `NavigationStage` from
+  fade through: `fade-leave` fades out first and `fade-reveal` fades in once
+  it is gone, so two see-through pictures are never read over each other —
+  a skeleton over the page it replaces, or a page over its skeleton. No
+  picture needs a ground of its own. `NavigationStage` from
   `@adrienlcp/react-router` uses both names; give them to a skeleton and the
   content replacing it in place too.
 

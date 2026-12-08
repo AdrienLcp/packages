@@ -39,7 +39,7 @@ export type NavigationStageProps = Pick<
  * and the arriving pictures are two subtrees of one `<ViewTransition>`, named
  * `fade-leave` and `fade-reveal` unless `enter` and `exit` say otherwise
  * (`skeleton.view-transitions` from `@adrienlcp/styles/skeleton` fades the
- * arriving one in over the leaving one). Each class prop takes what
+ * leaving one out, then the arriving one in). Each class prop takes what
  * `<ViewTransition>` takes, a class per transition type included
  * (`{ forward: 'slide-in', default: 'fade-reveal' }`); a page's own named
  * `<ViewTransition>`s, shared elements included, are left to themselves.

@@ -98,8 +98,8 @@ beat, then swaps it, in a transition, for the next page's skeleton, and the
 next page for the skeleton once it lands — each change one keyed
 `<ViewTransition>`, its pictures named `fade-leave` and `fade-reveal`.
 `@include skeleton.view-transitions` from `@adrienlcp/styles/skeleton` at a
-stylesheet's root fades the arriving picture in over the leaving one, which
-fades only once covered: the default cross-fade dims the place halfway.
+stylesheet's root fades the leaving picture out first and the arriving one in
+once it is gone: crossing, two see-through pages are read over each other.
 
 - **The fade is only the default.** `enter`, `exit`, `update` and `share`
   take what `<ViewTransition>` takes, a class per transition type included —

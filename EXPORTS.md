@@ -283,7 +283,7 @@ A reset, a reduced-motion switch, default tokens, Sass mixins for self-hosted fo
 - `control` (sass) — A press still to come, drawn as a block of the control's height: `--control-height`, a pill unless `$radius` says otherwise. [More](https://github.com/AdrienLcp/packages/blob/main/packages/styles/README.md#tokens)
 - `shrinks` (sass) — On a skeleton's root: its lines ask for their width without forcing it, so the boxes around them shrink to the screen as text would. [More](https://github.com/AdrienLcp/packages/blob/main/packages/styles/README.md#skeleton)
 - `fades-in` (sass) — Fades in as it is drawn, so a picture that arrives late lands softly on whatever stood in its place. [More](https://github.com/AdrienLcp/packages/blob/main/packages/styles/README.md#skeleton)
-- `view-transitions` (sass) — The two view transitions `NavigationStage` from `@adrienlcp/react-router` names, at a stylesheet's root: the arriving picture (`fade-reveal`) fades in over the leaving one (`fade-leave`), which fades only once covered, so the place never dims halfway as the default cross-fade does. [More](https://github.com/AdrienLcp/packages/blob/main/packages/styles/README.md#skeleton)
+- `view-transitions` (sass) — The two view transitions `NavigationStage` from `@adrienlcp/react-router` names, at a stylesheet's root: the leaving picture (`fade-leave`) fades out first, and the arriving one (`fade-reveal`) fades in once it is gone. [More](https://github.com/AdrienLcp/packages/blob/main/packages/styles/README.md#skeleton)
 
 ### `@adrienlcp/styles/tokens`
 

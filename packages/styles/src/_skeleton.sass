@@ -99,16 +99,17 @@
     opacity: 0
 
 /// The two view transitions `NavigationStage` from `@adrienlcp/react-router`
-/// names, at a stylesheet's root: the arriving picture (`fade-reveal`) fades in
-/// over the leaving one (`fade-leave`), which fades only once covered, so the
-/// place never dims halfway as the default cross-fade does. Give the same
+/// names, at a stylesheet's root: the leaving picture (`fade-leave`) fades out
+/// first, and the arriving one (`fade-reveal`) fades in once it is gone. A page
+/// or a skeleton is drawn on the ground it stands on, see-through, so two
+/// pictures crossing are both read at once, lines over lines. Give the same
 /// names to a skeleton and the content replacing it in place.
 @mixin view-transitions
   #{'::view-transition-old(.fade-leave)'}
-    animation: fade-leave calc(var(--transition-base, 250ms) * 0.75) linear calc(var(--transition-base, 250ms) * 0.75) both
+    animation: fade-leave calc(var(--transition-base, 250ms) * 0.4) ease-in both
 
   #{'::view-transition-new(.fade-reveal)'}
-    animation: fade-reveal calc(var(--transition-base, 250ms) * 0.75) var(--ease-out, ease-out) both
+    animation: fade-reveal calc(var(--transition-base, 250ms) * 0.8) var(--ease-out, ease-out) calc(var(--transition-base, 250ms) * 0.4) both
 
   @keyframes fade-leave
     to

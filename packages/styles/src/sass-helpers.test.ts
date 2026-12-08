@@ -142,10 +142,12 @@ describe('skeleton', () => {
     )
   })
 
-  it('[skeleton] reveals the arriving picture over the leaving one, which fades once covered', () => {
-    expect(pieces).toContain('::view-transition-new(.fade-reveal)')
+  it('[skeleton] fades the leaving picture out before the arriving one fades in', () => {
     expect(pieces).toContain(
-      'animation:fade-leave calc(var(--transition-base, 250ms)*.75) linear calc(var(--transition-base, 250ms)*.75) both'
+      'animation:fade-leave calc(var(--transition-base, 250ms)*.4) ease-in both'
+    )
+    expect(pieces).toContain(
+      'animation:fade-reveal calc(var(--transition-base, 250ms)*.8) var(--ease-out, ease-out) calc(var(--transition-base, 250ms)*.4) both'
     )
     expect(pieces).toContain('@keyframes fade-leave{to{opacity:0}}')
   })
