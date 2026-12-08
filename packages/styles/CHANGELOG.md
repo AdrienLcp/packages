@@ -1,5 +1,11 @@
 # @adrienlcp/styles
 
+## 0.22.0
+
+### Minor Changes
+
+- 9d61e22: `skeleton.view-transitions` fades through: the leaving picture fades out first and the arriving one fades in once it is gone, so a skeleton is never drawn over the page it replaces, nor a page over its skeleton.
+
 ## 0.21.0
 
 ### Minor Changes
