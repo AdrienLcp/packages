@@ -6,7 +6,7 @@
   },
   "description": "Browser calls that hide a trap: a clipboard copy that works over plain HTTP, a link handed to the share sheet, a wake lock that survives the tab going away, the reduced-motion preference, a duration token read in seconds, a media query followed as the screen changes",
   "devDependencies": {
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "happy-dom": "21.0.4",
     "react": "19.3.1",

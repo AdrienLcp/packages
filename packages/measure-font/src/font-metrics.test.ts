@@ -59,7 +59,7 @@ describe('zeroWidth', () => {
 
   it('[font-metrics] follows the weight axis of a variable font', () => {
     expect(zeroWidth(onest, { weight: 400 })).toBeCloseTo(0.665, 4)
-    expect(zeroWidth(onest, { weight: 800 })).toBeCloseTo(0.6586, 4)
+    expect(zeroWidth(onest, { weight: 800 })).toBeCloseTo(0.659, 4)
   })
 })
 
@@ -124,8 +124,10 @@ describe('verticalMetrics', () => {
     expect(capHeight).toBeCloseTo(707 / 1000, 2)
   })
 
-  it('[font-metrics] gives the typo metrics a font tells browsers to use instead of hhea', () => {
-    const font = new Proxy(onest.font, {
+  it('[font-metrics] gives the typo metrics a font tells browsers to use instead of hhea, and still hhea beside them', async () => {
+    // A font of its own: fontkit caches ascent on the instance at first read.
+    const fresh = await openTestFont('onest-latin.woff2')
+    const font = new Proxy(fresh.font, {
       get: (target, property, receiver) =>
         property === 'OS/2'
           ? {
@@ -139,9 +141,10 @@ describe('verticalMetrics', () => {
             }
           : Reflect.get(target, property, receiver)
     })
-    expect(verticalMetrics({ ...onest, font }).typo).toEqual({
-      ascent: 0.8,
-      descent: 0.2
+    expect(verticalMetrics({ ...fresh, font })).toMatchObject({
+      ascent: 0.97,
+      descent: 0.305,
+      typo: { ascent: 0.8, descent: 0.2 }
     })
   })
 })

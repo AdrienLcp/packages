@@ -12,7 +12,7 @@ pnpm add -D @biomejs/biome @adrienlcp/biome-config
 
 ```json
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.4/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "extends": ["@adrienlcp/biome-config", "@adrienlcp/biome-config/react"]
 }
 ```

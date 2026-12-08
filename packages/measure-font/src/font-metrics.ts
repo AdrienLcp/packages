@@ -190,8 +190,8 @@ export const missingFeatures = (
 const typoMetricsOf = (font: Font) => {
   const os2 = font['OS/2']
   const differsFromHhea =
-    os2.typoAscender !== font.ascent ||
-    Math.abs(os2.typoDescender) !== Math.abs(font.descent)
+    os2.typoAscender !== font.hhea.ascent ||
+    Math.abs(os2.typoDescender) !== Math.abs(font.hhea.descent)
   return os2.fsSelection.useTypoMetrics && differsFromHhea
     ? {
         ascent: os2.typoAscender / font.unitsPerEm,
@@ -209,10 +209,10 @@ export const verticalMetrics = ({ font }: OpenedFont): VerticalMetrics => {
     ? os2.capHeight
     : font.glyphForCodePoint(CAPITAL_H).bbox.maxY
   return {
-    ascent: font.ascent / font.unitsPerEm,
+    ascent: font.hhea.ascent / font.unitsPerEm,
     capHeight: capHeight / font.unitsPerEm,
     capHeightFrom: fromTable ? 'OS/2' : 'H',
-    descent: Math.abs(font.descent) / font.unitsPerEm,
+    descent: Math.abs(font.hhea.descent) / font.unitsPerEm,
     typo: typoMetricsOf(font)
   }
 }
