@@ -4,7 +4,7 @@ import { RouterProvider } from 'react-aria-components'
 import { type NavigateOptions, useNavigate } from 'react-router'
 
 import { ignoreSupersededNavigation } from './ignore-superseded-navigation.ts'
-import { useMarkPendingLinks } from './pending-links.ts'
+import { holdPendingLinksTo, useMarkPendingLinks } from './pending-links.ts'
 import { useRouterHref } from './use-router-href.ts'
 
 declare module 'react-aria-components' {
@@ -29,8 +29,8 @@ export type AriaRouterProviderProps = {
  * react-aria `Link`, `MenuItem` or `ListBoxItem` below it becomes a
  * client-side navigation instead of a page load, its `routerOptions` are
  * forwarded to `navigate`, and an external URL is left as it is. Every link
- * on screen leading where the router is going carries `data-pending` until
- * it gets there. Mount it inside a data router, in the root route's element.
+ * on screen leading where the router is going carries `data-pending` from
+ * the press until the page lands. Mount it inside a data router, in the root route's element.
  *
  * Give links absolute paths: a relative `href` is displayed resolved against
  * the link's route, but navigates from the route rendering this provider.
@@ -45,6 +45,7 @@ export const AriaRouterProvider: React.FC<AriaRouterProviderProps> = ({
   return createElement(RouterProvider, {
     children,
     navigate: (path, options) => {
+      holdPendingLinksTo(path)
       void Promise.resolve(
         navigate(path, { ...navigateDefaults?.(), ...options })
       ).catch(ignoreSupersededNavigation)

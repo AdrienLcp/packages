@@ -59,8 +59,10 @@ navigation instead of a page load.
 ## A link shows its press went through
 
 Every link on screen leading where the router is going — header, row or
-button, react-aria or plain `<a>` — carries `data-pending` until the
-navigation lands or is dropped. Style the wait from it:
+button, react-aria or plain `<a>` — carries `data-pending` from the
+press until the navigation lands or is dropped — through the router's
+loading and through React rendering the next page, which on a phone takes
+longer than any chunk already loaded. Style the wait from it:
 `a[data-pending] { cursor: progress }`. The match is exact, path and query:
 a period switch marks the period pressed and not the bare page's link, and a
 fragment-only link (`#main`) is never marked. This needs a data router (`createBrowserRouter`), since it

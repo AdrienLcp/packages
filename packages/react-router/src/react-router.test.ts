@@ -118,6 +118,20 @@ describe('AriaRouterProvider', () => {
     expect(router.state.historyAction).toBe('PUSH')
   })
 
+  it('[pending] marks the pressed link before React renders the next page, and lets go once it lands', async () => {
+    const { anchor } = await mount()
+    const link = anchor('Absolute')
+    let isMarkedAtPress = false
+
+    await act(async () => {
+      link.click()
+      isMarkedAtPress = link.hasAttribute('data-pending')
+    })
+
+    expect(isMarkedAtPress).toBe(true)
+    expect(link.hasAttribute('data-pending')).toBe(false)
+  })
+
   it("[navigate] forwards the link's routerOptions to navigate", async () => {
     const { anchor, router } = await mount()
 
