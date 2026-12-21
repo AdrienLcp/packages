@@ -5,22 +5,17 @@ their own table of errors; this one covers what lies between them.
 
 ## Read the failure
 
-A failed workflow run:
+The run of a workflow for the last commit, or for `<sha>`:
 
 ```powershell
-gh run list --limit 5
+pnpm ci:watch --workflow release.yml
 ```
 
-```powershell
-gh run view <id> --log-failed
-```
-
-Expected: the log of the failing step only. Re-run it once the cause is fixed
-— or straight away for a network hiccup:
-
-```powershell
-gh run rerun <id> --failed
-```
+(`ci.yml` when `--workflow` is left out; `deploy-docs.yml` for the site.)
+Expected: one `ok` or `FAIL` line per job, then, on a red run, the end of
+each failing job's log up to its first error, and the command that re-runs the
+failed jobs once the cause is fixed — or straight away for a network hiccup.
+`pnpm ci:watch --help` gives its options.
 
 ## By step
 

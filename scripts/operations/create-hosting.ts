@@ -4,13 +4,19 @@ import { readSecret } from './bitwarden.ts'
 import { HOSTING } from './hosting.ts'
 import { isJsonRecord, readString, requestJson } from './json-api.ts'
 import { SECRET_ENTRIES } from './secret-entries.ts'
-import { exitWithError, printStep } from './shell.ts'
+import { exitOnHelp, exitWithError, printStep } from './shell.ts'
 
-/**
- * `pnpm hosting:create` — creates whatever piece of the hosting is missing,
- * and leaves alone what exists: the Cloudflare Pages project, its custom
- * domain and its DNS record. Safe to run again; it never deletes.
- */
+exitOnHelp(`pnpm hosting:create — creates whatever piece of the docs site's hosting is
+missing and leaves alone what exists: the Cloudflare Pages project, its custom
+domain and its DNS record. Run it after deleting the project by mistake, or
+just to check. Safe to run again; it never deletes or changes.
+
+Usage: pnpm hosting:create [-h, --help]
+
+Needs the Bitwarden entry "Cloudflare Pages token" (docs/operations/secrets.md).
+Writes on Cloudflare only what is missing.
+Exits 0 when every piece exists, 1 when Cloudflare refuses or a secret cannot
+be read. docs/operations/hosting.md`)
 
 const SCOPE = 'hosting:create'
 const CLOUDFLARE_API = 'https://api.cloudflare.com/client/v4'

@@ -13,6 +13,25 @@ the errors met most often.
 | Set or renew the secrets                    | `pnpm secrets:sync`                     | [secrets.md](secrets.md)                                      |
 | A step broke                                | —                                       | [troubleshooting.md](troubleshooting.md)                      |
 
+## Scripts
+
+Every operation is one command; `--help` on any of them says what it does,
+what it needs and how it exits. Exit codes: `0` done, `1` a step failed or
+the state was refused (the message says which), `2` a bad option;
+`ci:watch --no-wait` exits `3` on a run still going.
+
+| Command                                     | What it is for, and when                                                                                          | Writes                                      |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `pnpm ship`                                 | Push `main` and follow every workflow it starts; once a change is committed                                       | pushes `main`                               |
+| `pnpm version-pr`                           | What the open Version PR releases; `--merge` publishes it to npm and follows the release                          | with `--merge`: merges the PR, pulls `main` |
+| `pnpm ci:watch [<sha>] [--workflow <file>]` | A workflow's run for a commit, job by job, and the failing log when it is red; after a push, or to read a failure | nothing                                     |
+| `pnpm changeset`                            | Describe a change consumers will see; before committing it                                                        | `.changeset/*.md`                           |
+| `pnpm secrets:sync`                         | The docs deploy's Cloudflare secrets, from Bitwarden; after renewing the token                                    | GitHub repository secrets                   |
+| `pnpm hosting:create`                       | The docs site's Pages project, domain and DNS record, whichever is missing; after losing one, or to check         | on Cloudflare, only what is missing         |
+| `pnpm deps:upgrade`                         | Every dependency, pnpm and Biome's config to their latest; when updating them                                     | `package.json` files, the lockfile          |
+| `pnpm exports`                              | Rewrite `EXPORTS.md` from the packages' sources; after an export changes                                          | `EXPORTS.md`                                |
+| `pnpm --filter @adrienlcp/docs prerender`   | The docs site's prerendered pages; run by `pnpm build`, never alone                                               | `apps/docs/dist`                            |
+
 ## Where things live
 
 | What                  | Where                                                                                                                                |

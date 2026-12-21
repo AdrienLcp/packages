@@ -2,14 +2,25 @@ import { setTimeout as wait } from 'node:timers/promises'
 
 import { HOSTING } from './hosting.ts'
 import { isJsonRecord, readString } from './json-api.ts'
-import { exitWithError, printStep, readCommand, runCommand } from './shell.ts'
+import {
+  exitOnHelp,
+  exitWithError,
+  printStep,
+  readCommand,
+  runCommand
+} from './shell.ts'
 
-/**
- * `pnpm ship` — pushes `main` and watches every workflow the push starts:
- * CI validates it, Release opens or updates the Version PR, Deploy docs
- * rebuilds the site when what it shows changed. Nothing is built, deployed
- * or published from this machine.
- */
+exitOnHelp(`pnpm ship — pushes main and watches every workflow the push starts: CI
+validates it, Release opens or updates the Version PR, Deploy docs rebuilds the
+site when what it shows changed. Nothing is built, deployed or published from
+this machine. Run it once a change is committed on main.
+
+Usage: pnpm ship [-h, --help]
+
+Needs main checked out, everything committed, origin/main pulled; gh logged
+in to follow the runs (without it, the push is done and the Actions page printed).
+Exits 0 once every run is green (or pushed without gh), 1 when a check
+refuses, the push fails or a run fails. docs/operations/publishing.md`)
 
 const SCOPE = 'ship'
 /** CI and Release run on every push to `main`; Deploy docs only on some. */

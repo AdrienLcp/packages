@@ -21,6 +21,18 @@ import { REGIONAL_LOCALES } from '../src/presentation/i18n/regional-locales.ts'
 import { robotsTxt, sitemapXml } from './crawler-files.ts'
 import { writeSearchIndex } from './search-index.ts'
 
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  process.stdout.write(`pnpm --filter @adrienlcp/docs prerender — writes one prerendered document per
+page of the docs site, with its search index, sitemap and robots.txt, from the
+built client and server bundles. pnpm build runs it; never needed alone.
+
+Usage: pnpm --filter @adrienlcp/docs prerender [-h, --help]
+
+Needs the docs site's client and server builds. Writes into apps/docs/dist.
+Exits 0 once written, 1 when a page cannot be rendered.\n`)
+  process.exit(0)
+}
+
 type EntryServer = typeof import('../src/entry-server.tsx')
 
 const ROOT = resolve(import.meta.dirname, '..')
