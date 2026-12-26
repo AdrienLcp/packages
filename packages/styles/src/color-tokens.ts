@@ -5,10 +5,7 @@ import { type Color, parseColor } from './color.ts'
 export type ColorScheme = 'dark' | 'light'
 
 export type TokenError =
-  | 'circular-reference'
-  | 'declared-twice'
-  | 'undeclared'
-  | 'unsupported-color'
+  'circular-reference' | 'declared-twice' | 'undeclared' | 'unsupported-color'
 
 /** Every custom property a stylesheet declares, with each value it is given. */
 export type TokenDeclarations = ReadonlyMap<string, readonly string[]>

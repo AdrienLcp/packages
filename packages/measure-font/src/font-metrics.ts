@@ -1,6 +1,6 @@
 import { Result } from '@adrienlcp/result'
 import { fromBuffer } from '@capsizecss/unpack'
-import { create, type Font } from 'fontkit'
+import { create, type Font, type FontCollection } from 'fontkit'
 import wawoff2 from 'wawoff2'
 
 /** One axis of a variable font. */
@@ -82,7 +82,7 @@ const decompressWoff2 = (bytes: Uint8Array): Promise<Uint8Array> => {
 const decompressed = async (bytes: Uint8Array) =>
   signatureOf(bytes) === WOFF2_SIGNATURE ? await decompressWoff2(bytes) : bytes
 
-const isFont = (opened: ReturnType<typeof create>): opened is Font =>
+const isFont = (opened: Font | FontCollection): opened is Font =>
   opened.type !== 'TTC' && opened.type !== 'DFont'
 
 const axesOf = (font: Font): Record<string, VariationAxis> =>

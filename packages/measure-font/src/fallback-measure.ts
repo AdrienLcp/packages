@@ -290,7 +290,7 @@ export const measureFallbackFaces = async ({
     return {
       bounds,
       face: face.name,
-      fallback: fallback.font.fullName,
+      fallback: fallback.font.fullName ?? 'an unnamed font',
       figures:
         figures === undefined ? null : ratioOver(drawnDigits, figures.features),
       plainFigures: ratioOver(drawnDigits),

@@ -14,8 +14,7 @@ type SuccessResult<T = void> = T extends void
   : { data: T; status: typeof STATUS_SUCCESS }
 
 export type Result<T = void, E = UnknownError> =
-  | FailureResult<E>
-  | SuccessResult<T>
+  FailureResult<E> | SuccessResult<T>
 
 function success(): SuccessResult<void>
 function success<T>(data: T): SuccessResult<T>

@@ -49,7 +49,7 @@ const faceKeyOf = ({ font }: ServedFile) =>
 
 const faceOf = (first: ServedFile, files: ServedFile[]): ServedFace => ({
   axes: first.font.axes,
-  family: first.font.font.familyName,
+  family: first.font.font.familyName ?? '',
   files,
   italic: first.font.italic,
   name: files.map(({ name }) => name).join(' + '),
