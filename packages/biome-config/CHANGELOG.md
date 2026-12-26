@@ -1,5 +1,11 @@
 # @adrienlcp/biome-config
 
+## 0.3.2
+
+### Patch Changes
+
+- 28de270: Points the configuration's `$schema` at Biome 2.6.12.
+
 ## 0.3.1
 
 ### Patch Changes
