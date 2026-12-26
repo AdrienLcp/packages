@@ -2,7 +2,12 @@ import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 import { createElement } from 'react'
-import { Checkbox, Switch } from 'react-aria-components'
+import {
+  CheckboxButton,
+  CheckboxField,
+  SwitchButton,
+  SwitchField
+} from 'react-aria-components'
 import { renderToString } from 'react-dom/server'
 import { compileString } from 'sass'
 import { describe, expect, it } from 'vitest'
@@ -122,8 +127,22 @@ describe('focus', () => {
   })
 
   it.each([
-    ['Switch', createElement(Switch, null, 'Sound')],
-    ['Checkbox', createElement(Checkbox, null, 'Sound')]
+    [
+      'Switch',
+      createElement(
+        SwitchField,
+        null,
+        createElement(SwitchButton, null, 'Sound')
+      )
+    ],
+    [
+      'Checkbox',
+      createElement(
+        CheckboxField,
+        null,
+        createElement(CheckboxButton, null, 'Sound')
+      )
+    ]
   ])(
     '[focus] finds the clip it skips around the input of a %s',
     (_, control) => {
