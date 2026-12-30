@@ -90,7 +90,7 @@ export const EN_DICTIONARY = defineDictionary({
     description:
       'Who publishes the @adrienlcp packages documentation, what it keeps about you, and what it does not.',
     host: {
-      body: 'The site is hosted on Cloudflare Pages, by:',
+      body: 'The site is hosted on Cloudflare Workers, by:',
       heading: 'Host'
     },
     intro:

@@ -2,6 +2,7 @@ coverage
 dist
 dist-ssr
 node_modules
+.cloudflare
 
 *.tsbuildinfo
 

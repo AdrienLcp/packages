@@ -8,10 +8,10 @@ scripts when they run. Nothing is written to disk: no `.env`, no token file.
 The scripts read the **password** field of these entries, by exact name
 (`scripts/operations/secret-entries.ts`):
 
-| Entry                    | Holds                                                                                                                            | Read by                                                                                |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `Cloudflare Pages token` | A Cloudflare API token on the account: _Cloudflare Pages · Edit_, and on the `adrienlcp.com` zone _DNS · Edit_                   | `secrets:sync` (it becomes the docs deploy's `CLOUDFLARE_API_TOKEN`), `hosting:create` |
-| `Github PAT`             | A GitHub token allowed to write the secrets of `AdrienLcp/packages` (fine-grained: _Secrets · Read and write_ on the repository) | `secrets:sync`                                                                         |
+| Entry                    | Holds                                                                                                                                                                                                                      | Read by                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `Cloudflare Pages token` | A Cloudflare API token on the account: the _Edit Cloudflare Workers_ template (the entry's name dates from Pages), and on the `adrienlcp.com` zone _Workers Routes · Edit_ and _DNS · Edit_, which the custom domain needs | `secrets:sync` (it becomes the docs deploy's `CLOUDFLARE_API_TOKEN`) |
+| `Github PAT`             | A GitHub token allowed to write the secrets of `AdrienLcp/packages` (fine-grained: _Secrets · Read and write_ on the repository)                                                                                           | `secrets:sync`                                                       |
 
 ## What is not in Bitwarden
 

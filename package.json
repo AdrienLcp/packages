@@ -26,7 +26,6 @@
     "ci:watch": "node scripts/operations/ci-watch.ts",
     "deps:upgrade": "corepack use pnpm@latest && pnpm -r up -L && biome migrate --write",
     "exports": "node apps/docs/scripts/write-exports-index.ts",
-    "hosting:create": "node scripts/operations/create-hosting.ts",
     "lint": "biome check --write",
     "lint:ci": "biome ci",
     "release": "pnpm build && changeset publish",

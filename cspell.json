@@ -130,6 +130,7 @@
     "networkidle",
     "noindex",
     "nointeraction",
+    "nosniff",
     "nowrap",
     "npmjs",
     "nums",
@@ -172,6 +173,7 @@
     "wdth",
     "wght",
     "wordmark",
-    "Łódź"
+    "Łódź",
+    "workerd"
   ]
 }

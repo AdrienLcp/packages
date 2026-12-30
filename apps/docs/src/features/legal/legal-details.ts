@@ -7,7 +7,7 @@ export const PUBLISHER = {
   name: 'Adrien Lacourpaille'
 } as const
 
-/** The site is served by Cloudflare Pages. */
+/** The site is served by Cloudflare Workers. */
 export const HOST = {
   addressLines: ['101 Townsend St', 'San Francisco, CA 94107', 'USA'],
   name: 'Cloudflare, Inc.'

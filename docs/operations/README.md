@@ -9,7 +9,7 @@ the errors met most often.
 | Ship a change, publish a new version to npm | `pnpm ship`, then `pnpm version-pr`     | [publishing.md](publishing.md)                                |
 | Publish the first version of a new package  | `pnpm publish --access public`, by hand | [publishing.md](publishing.md#first-version-of-a-new-package) |
 | Update the dependencies                     | `pnpm deps:upgrade`                     | [updating-dependencies.md](updating-dependencies.md)          |
-| Create or recreate the docs site's hosting  | `pnpm hosting:create`                   | [hosting.md](hosting.md)                                      |
+| Look up or recreate the docs site's hosting | —                                       | [hosting.md](hosting.md)                                      |
 | Set or renew the secrets                    | `pnpm secrets:sync`                     | [secrets.md](secrets.md)                                      |
 | A step broke                                | —                                       | [troubleshooting.md](troubleshooting.md)                      |
 
@@ -27,22 +27,21 @@ the state was refused (the message says which), `2` a bad option;
 | `pnpm ci:watch [<sha>] [--workflow <file>]` | A workflow's run for a commit, job by job, and the failing log when it is red; after a push, or to read a failure | nothing                                     |
 | `pnpm changeset`                            | Describe a change consumers will see; before committing it                                                        | `.changeset/*.md`                           |
 | `pnpm secrets:sync`                         | The docs deploy's Cloudflare secrets, from Bitwarden; after renewing the token                                    | GitHub repository secrets                   |
-| `pnpm hosting:create`                       | The docs site's Pages project, domain and DNS record, whichever is missing; after losing one, or to check         | on Cloudflare, only what is missing         |
 | `pnpm deps:upgrade`                         | Every dependency, pnpm and Biome's config to their latest; when updating them                                     | `package.json` files, the lockfile          |
 | `pnpm exports`                              | Rewrite `EXPORTS.md` from the packages' sources; after an export changes                                          | `EXPORTS.md`                                |
 | `pnpm --filter @adrienlcp/docs prerender`   | The docs site's prerendered pages; run by `pnpm build`, never alone                                               | `apps/docs/dist`                            |
 
 ## Where things live
 
-| What                  | Where                                                                                                                                |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| The packages          | npm, scope `@adrienlcp`, published by `.github/workflows/release.yml` through npm trusted publishing                                 |
-| The docs site         | https://packages.adrienlcp.com — Cloudflare Pages project `adrienlcp-packages`, deployed by `.github/workflows/deploy-docs.yml`      |
-| Repository            | `AdrienLcp/packages` on GitHub; a push to `main` runs `ci.yml`, `release.yml`, and `deploy-docs.yml` when the site's sources changed |
-| Pending releases      | `.changeset/*.md`, one file per change, until the Version PR turns them into versions and changelogs                                 |
-| Secrets               | The personal Bitwarden account, read at run time; never a file in this repository, never a `.env`. There is no npm token             |
-| Hosting identifiers   | `scripts/operations/hosting.ts`                                                                                                      |
-| Bitwarden entry names | `scripts/operations/secret-entries.ts`                                                                                               |
+| What                  | Where                                                                                                                                                       |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The packages          | npm, scope `@adrienlcp`, published by `.github/workflows/release.yml` through npm trusted publishing                                                        |
+| The docs site         | https://packages.adrienlcp.com — Cloudflare Worker `adrienlcp-packages` (`apps/docs/cloudflare.config.ts`), deployed by `.github/workflows/deploy-docs.yml` |
+| Repository            | `AdrienLcp/packages` on GitHub; a push to `main` runs `ci.yml`, `release.yml`, and `deploy-docs.yml` when the site's sources changed                        |
+| Pending releases      | `.changeset/*.md`, one file per change, until the Version PR turns them into versions and changelogs                                                        |
+| Secrets               | The personal Bitwarden account, read at run time; never a file in this repository, never a `.env`. There is no npm token                                    |
+| Hosting identifiers   | `scripts/operations/hosting.ts`                                                                                                                             |
+| Bitwarden entry names | `scripts/operations/secret-entries.ts`                                                                                                                      |
 
 ## Tools on the machine
 
@@ -51,6 +50,6 @@ the state was refused (the message says which), `2` a bad option;
   follow the workflow runs, and the Version PR is merged with it. Without it,
   `pnpm ship` still pushes and prints the Actions page to watch.
 - The Bitwarden CLI, `bw` — set up once, see [secrets.md](secrets.md). Only
-  `secrets:sync` and `hosting:create` need it.
+  `secrets:sync` needs it.
 - npm logged in to the `adrienlcp` account (`npm whoami`), only for the first
   version of a new package.

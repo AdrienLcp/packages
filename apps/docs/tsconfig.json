@@ -5,5 +5,11 @@
     }
   },
   "extends": "@adrienlcp/tsconfig/web-app.json",
-  "include": ["scripts", "src", "vite.config.ts", "vitest.config.ts"]
+  "include": [
+    "cloudflare.config.ts",
+    "scripts",
+    "src",
+    "vite.config.ts",
+    "vitest.config.ts"
+  ]
 }

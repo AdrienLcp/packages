@@ -5,6 +5,7 @@ packages:
 # Sass's file watcher: its native build is only for `sass --watch`, never run here.
 allowBuilds:
   '@parcel/watcher': false
+  workerd: true
 
 # Fail the install when a dependency declares an engine this machine cannot
 # satisfy. It says nothing about the root project's own "engines": pnpm 12

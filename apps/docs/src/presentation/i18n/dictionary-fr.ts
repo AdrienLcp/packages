@@ -91,7 +91,7 @@ export const FR_DICTIONARY = defineDictionary({
     description:
       'Qui édite la documentation des paquets @adrienlcp, ce qu’elle conserve de vous, et ce qu’elle ne fait pas.',
     host: {
-      body: 'Le site est hébergé sur Cloudflare Pages, par :',
+      body: 'Le site est hébergé sur Cloudflare Workers, par :',
       heading: 'Hébergeur'
     },
     intro:
