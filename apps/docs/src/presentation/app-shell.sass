@@ -28,5 +28,9 @@
     min-width: 0
     padding-block-end: var(--page-padding-block-end)
 
+    // The error screen has no sidebar beside it.
+    &:only-child
+      grid-column: 1 / -1
+
     > main
       flex: 1

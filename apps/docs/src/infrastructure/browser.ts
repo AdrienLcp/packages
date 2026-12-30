@@ -1,6 +1,8 @@
 import { copyText } from '@adrienlcp/browser'
 import type { Result } from '@adrienlcp/result'
 
+export { reloadPage } from '@adrienlcp/browser'
+
 export const preferredLocales = (): readonly string[] => navigator.languages
 
 /** Read without the router, which does not exist yet when `<html lang>` is set. */

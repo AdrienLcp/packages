@@ -1,0 +1,29 @@
+@use './styles/typography'
+
+@layer components
+  .error-screen
+    align-content: center
+    display: grid
+    gap: var(--space-m)
+    justify-items: start
+    max-width: var(--measure)
+    padding-block: var(--space-3xl)
+
+    .error-title
+      @include typography.title
+
+    .error-note
+      @include typography.lead
+
+      color: var(--ink-soft)
+
+    .error-detail
+      color: var(--ink-soft)
+      overflow-wrap: anywhere
+
+    .error-home
+      border-radius: var(--radius-inline)
+      color: var(--accent)
+      text-decoration: underline
+      text-decoration-thickness: var(--stroke-hair)
+      text-underline-offset: var(--underline-offset)
