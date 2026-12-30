@@ -130,6 +130,7 @@
     "networkidle",
     "noindex",
     "nointeraction",
+    "notranslate",
     "nowrap",
     "npmjs",
     "nums",
