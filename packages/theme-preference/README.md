@@ -94,3 +94,45 @@ const ThemeSwitch = () => {
 
 Every component using the hook re-renders on a change. A server render reads
 `'system'`.
+
+## A switch that opens from the press
+
+`turnThemeFrom` switches the theme inside a view transition, and tells the
+stylesheet where the press landed:
+
+```tsx
+import { turnThemeFrom, useThemePreference } from '@adrienlcp/theme-preference/react'
+
+turnThemeFrom({
+  origin: pressedButton,
+  turn: () => setPreference('dark')
+})
+```
+
+The theme switches whatever becomes of the animation: with no `origin`, or in a
+browser without view transitions, `turn` runs at once. While the transition
+plays, `<html>` carries `data-theme-turns`, and `--press-x` and `--press-y` at
+the middle of `origin`. The motion itself is the app's:
+
+```css
+html[data-theme-turns]::view-transition-old(root) {
+  animation: none;
+}
+
+html[data-theme-turns]::view-transition-new(root) {
+  animation: theme-opens 500ms cubic-bezier(0.55, 0, 0.35, 1) both;
+}
+
+@keyframes theme-opens {
+  from { clip-path: circle(0 at var(--press-x, 50%) var(--press-y, 50%)); }
+  to { clip-path: circle(150vmax at var(--press-x, 50%) var(--press-y, 50%)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme-turns]::view-transition-new(root) {
+    animation: none;
+  }
+}
+```
+
+`react-dom` is an optional peer dependency, needed only for the `/react` entry.

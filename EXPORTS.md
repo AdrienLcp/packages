@@ -308,6 +308,7 @@ Light, dark or system theme with no flash on load, and a browser toolbar that fo
 
 ### `@adrienlcp/theme-preference/react`
 
+- `turnThemeFrom` (function) — Runs `turn`, which switches the theme, inside a view transition that the stylesheet opens from the middle of `origin`: `--press-x` and `--press-y` on `<html>` say where, `data-theme-turns` that a theme is turning. [More](https://github.com/AdrienLcp/packages/blob/main/packages/theme-preference/README.md#a-switch-that-opens-from-the-press)
 - `useThemePreference` (hook) — The store's preference, re-rendering every component that shows it when it changes. [More](https://github.com/AdrienLcp/packages/blob/main/packages/theme-preference/README.md#react)
 
 ### `@adrienlcp/theme-preference/scheme`
